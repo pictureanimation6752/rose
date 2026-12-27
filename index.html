@@ -1,0 +1,452 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100710">
+<title>Для тебя ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 50% 38%, #401324 0%, #210c19 43%, #09050c 100%);
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 12% 20%, #fff, transparent),
+    radial-gradient(2px 2px at 83% 17%, #ffdce7, transparent),
+    radial-gradient(1px 1px at 72% 65%, #fff, transparent),
+    radial-gradient(2px 2px at 22% 76%, #ffc0d2, transparent),
+    radial-gradient(1px 1px at 53% 11%, #fff, transparent),
+    radial-gradient(2px 2px at 92% 48%, #fff, transparent),
+    radial-gradient(1px 1px at 40% 88%, #fff, transparent);
+  animation: stars 4s ease-in-out infinite alternate;
+}
+
+@keyframes stars {
+  from { opacity: .35; }
+  to { opacity: .9; }
+}
+
+.glow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: #bd174b;
+  filter: blur(110px);
+  opacity: .2;
+  animation: glow 5s infinite alternate;
+}
+
+@keyframes glow {
+  to { opacity: .36; transform: scale(1.2); }
+}
+
+.composition {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  transform: translateY(-1%);
+}
+
+svg {
+  display: block;
+  width: min(88vw, 365px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 12px 18px #0008);
+}
+
+/* Стебель */
+
+.stem {
+  fill: none;
+  stroke: url(#stemGradient);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-dasharray: 370;
+  stroke-dashoffset: 370;
+  animation: stemGrow 2.8s .5s ease-out forwards;
+}
+
+@keyframes stemGrow {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Веточки */
+
+.branch {
+  fill: none;
+  stroke: #326b39;
+  stroke-width: 5;
+  stroke-linecap: round;
+  opacity: 0;
+  animation: appear 1.3s 2.1s forwards;
+}
+
+/* Листья */
+
+.leaf {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(.2);
+  animation: leafGrow 1.4s 2.2s ease-out forwards;
+}
+
+.leaf-vein {
+  fill: none;
+  stroke: #a4c87b;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: .8;
+}
+
+@keyframes leafGrow {
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes appear {
+  to { opacity: 1; }
+}
+
+/* Основание цветка */
+
+.sepal {
+  fill: url(#greenGradient);
+  opacity: 0;
+  animation: appear 1s 2.8s forwards;
+}
+
+/* Раскрытие розы */
+
+.outer-petals {
+  opacity: 0;
+  transform: scale(.68);
+  transform-box: view-box;
+  transform-origin: 200px 190px;
+  animation: bloom 2.5s 2.1s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+.middle-petals {
+  opacity: 0;
+  transform: scale(.65);
+  transform-box: view-box;
+  transform-origin: 200px 190px;
+  animation: bloom 2.2s 2.8s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+.inner-petals {
+  opacity: 0;
+  transform: scale(.55);
+  transform-box: view-box;
+  transform-origin: 200px 190px;
+  animation: bloom 1.8s 3.5s ease-out forwards;
+}
+
+@keyframes bloom {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Надпись */
+
+.message {
+  margin-top: -5px;
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(48px, 13vw, 66px);
+  color: #ffe3eb;
+  text-shadow:
+    0 0 8px #ff8ba9,
+    0 0 22px #e72d65,
+    0 0 45px #9e1645;
+  opacity: 0;
+  animation: messageIn 2.2s 6s ease-out forwards;
+}
+
+.subtitle {
+  margin-top: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  font-style: italic;
+  letter-spacing: 5px;
+  color: #d9a6b9;
+  opacity: 0;
+  animation: messageIn 2s 6.7s forwards;
+}
+
+@keyframes messageIn {
+  from { opacity: 0; transform: translateY(17px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-height: 680px) {
+  svg { width: min(72vw, 300px); }
+  .message { font-size: 45px; }
+}
+</style>
+</head>
+
+<body>
+<div class="scene">
+
+<div class="stars"></div>
+<div class="glow"></div>
+
+<div class="composition">
+
+<svg viewBox="0 0 400 590" xmlns="http://www.w3.org/2000/svg">
+
+<defs>
+
+<linearGradient id="stemGradient" x1="0" x2="1">
+  <stop stop-color="#163b22"/>
+  <stop offset=".45" stop-color="#659b4c"/>
+  <stop offset="1" stop-color="#183b24"/>
+</linearGradient>
+
+<linearGradient id="greenGradient" x1="0" y1="0" x2="1" y2="1">
+  <stop stop-color="#8bbd62"/>
+  <stop offset=".5" stop-color="#347443"/>
+  <stop offset="1" stop-color="#173a27"/>
+</linearGradient>
+
+<linearGradient id="leafGradient" x1="0" y1="0" x2="1" y2="1">
+  <stop stop-color="#a5cf78"/>
+  <stop offset=".4" stop-color="#4d914d"/>
+  <stop offset="1" stop-color="#183e29"/>
+</linearGradient>
+
+<radialGradient id="outerRed" cx="34%" cy="20%">
+  <stop stop-color="#ff9bb2"/>
+  <stop offset=".42" stop-color="#e93660"/>
+  <stop offset="1" stop-color="#75001f"/>
+</radialGradient>
+
+<radialGradient id="middleRed" cx="35%" cy="20%">
+  <stop stop-color="#ffc1d0"/>
+  <stop offset=".5" stop-color="#f24c76"/>
+  <stop offset="1" stop-color="#a20a36"/>
+</radialGradient>
+
+<radialGradient id="innerRed" cx="35%" cy="20%">
+  <stop stop-color="#ffd8e0"/>
+  <stop offset=".5" stop-color="#f66b8d"/>
+  <stop offset="1" stop-color="#b21a48"/>
+</radialGradient>
+
+<filter id="petalShadow" x="-30%" y="-30%" width="160%" height="160%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
+  <feOffset dy="3"/>
+  <feComponentTransfer>
+    <feFuncA type="linear" slope=".3"/>
+  </feComponentTransfer>
+  <feMerge>
+    <feMergeNode/>
+    <feMergeNode in="SourceGraphic"/>
+  </feMerge>
+</filter>
+
+</defs>
+
+<!-- ЦЕЛЬНЫЙ СТЕБЕЛЬ -->
+
+<path class="stem"
+ d="M200 221
+    C198 295 202 385 200 535"/>
+
+<!-- ВЕТКИ, СОЕДИНЁННЫЕ СО СТЕБЛЕМ -->
+
+<g class="branch">
+  <path d="M200 350 C174 334 148 319 119 307"/>
+  <path d="M200 420 C226 400 251 386 280 375"/>
+  <path d="M200 465 C178 450 163 444 146 437"/>
+</g>
+
+<!-- ЛЕВЫЙ ЛИСТ -->
+
+<g class="leaf">
+  <path d="
+    M119 307
+    C85 266 48 258 43 285
+    C35 316 75 350 119 307Z"
+    fill="url(#leafGradient)"
+    stroke="#63945a" stroke-width="1.3"/>
+  <path class="leaf-vein"
+    d="M47 282 Q78 300 119 307"/>
+  <path class="leaf-vein"
+    d="M75 293 L68 278 M89 300 L88 286"/>
+</g>
+
+<!-- ПРАВЫЙ ЛИСТ -->
+
+<g class="leaf">
+  <path d="
+    M280 375
+    C313 329 351 323 357 352
+    C363 382 322 414 280 375Z"
+    fill="url(#leafGradient)"
+    stroke="#63945a" stroke-width="1.3"/>
+  <path class="leaf-vein"
+    d="M353 350 Q320 370 280 375"/>
+  <path class="leaf-vein"
+    d="M327 362 L337 346 M313 369 L316 355"/>
+</g>
+
+<!-- НИЖНИЙ ЛИСТ -->
+
+<g class="leaf">
+  <path d="
+    M146 437
+    C112 406 84 410 88 435
+    C94 462 128 464 146 437Z"
+    fill="url(#leafGradient)"
+    stroke="#63945a" stroke-width="1.3"/>
+  <path class="leaf-vein"
+    d="M91 434 Q118 440 146 437"/>
+</g>
+
+<!-- ЧАШЕЛИСТИКИ У ОСНОВАНИЯ БУТОНА -->
+
+<g class="sepal">
+  <path d="M200 205
+    C173 205 157 187 150 170
+    C172 180 184 182 200 184
+    C216 182 228 180 250 170
+    C243 187 227 205 200 205Z"/>
+  <path d="M199 201 Q172 176 160 159 Q185 169 200 183Z"/>
+  <path d="M201 201 Q228 176 240 159 Q215 169 200 183Z"/>
+</g>
+
+<!-- РОЗА: ВНЕШНИЕ ЛЕПЕСТКИ -->
+
+<g class="outer-petals" filter="url(#petalShadow)">
+
+  <!-- Задний центральный лепесток -->
+  <path d="
+    M200 195
+    C157 190 130 161 132 122
+    C134 88 165 65 190 96
+    C195 102 198 110 200 119
+    C210 77 248 69 265 105
+    C285 148 249 186 200 195Z"
+    fill="url(#outerRed)" stroke="#a20e37" stroke-width="1.5"/>
+
+  <!-- Левый внешний лепесток -->
+  <path d="
+    M198 202
+    C151 211 111 185 108 151
+    C104 119 132 98 157 121
+    C171 133 181 153 200 169
+    C213 188 210 199 198 202Z"
+    fill="url(#outerRed)" stroke="#a20e37" stroke-width="1.5"/>
+
+  <!-- Правый внешний лепесток -->
+  <path d="
+    M202 202
+    C249 211 289 185 292 151
+    C296 119 268 98 243 121
+    C229 133 219 153 200 169
+    C187 188 190 199 202 202Z"
+    fill="url(#outerRed)" stroke="#a20e37" stroke-width="1.5"/>
+
+  <!-- Передний нижний лепесток -->
+  <path d="
+    M110 153
+    C104 190 142 226 200 232
+    C258 226 296 190 290 153
+    C264 178 240 182 200 174
+    C160 182 136 178 110 153Z"
+    fill="url(#outerRed)" stroke="#a20e37" stroke-width="1.5"/>
+
+</g>
+
+<!-- СРЕДНИЕ ЛЕПЕСТКИ -->
+
+<g class="middle-petals" filter="url(#petalShadow)">
+
+  <path d="
+    M200 191
+    C169 184 149 158 158 132
+    C167 105 190 112 200 145
+    C210 112 233 105 242 132
+    C251 158 231 184 200 191Z"
+    fill="url(#middleRed)" stroke="#db315c" stroke-width="1.2"/>
+
+  <path d="
+    M200 190
+    C171 177 166 151 179 132
+    C189 116 199 130 200 148
+    C206 127 220 119 228 139
+    C239 164 220 183 200 190Z"
+    fill="url(#middleRed)" stroke="#df4168" stroke-width="1"/>
+
+</g>
+
+<!-- ВНУТРЕННИЙ ЗАКРУЧЕННЫЙ БУТОН -->
+
+<g class="inner-petals">
+
+  <path d="
+    M200 185
+    C178 172 176 151 190 139
+    C199 131 207 141 207 151
+    C220 137 234 147 226 165
+    C220 180 209 184 200 185Z"
+    fill="url(#innerRed)" stroke="#f48aa2" stroke-width="1.2"/>
+
+  <path d="
+    M200 179
+    C190 169 191 153 200 146
+    C211 154 214 167 200 179Z"
+    fill="#c92554"/>
+
+  <path d="M200 176 Q195 161 203 155"
+    fill="none" stroke="#ffb7c8" stroke-width="2"
+    stroke-linecap="round"/>
+
+</g>
+
+</svg>
+
+<div class="message">для тебя🫰🏻</div>
+<div class="subtitle">WITH LOVE</div>
+
+</div>
+</div>
+</body>
+</html>
